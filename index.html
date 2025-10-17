@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>សិរីមង្គលអាពាហ៍ពិពាហ៍ គន្នា ❤️ ចន្រ្ទា</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Battambang&family=Great+Vibes&display=swap" rel="stylesheet">
+</head><body>
+  <div class="overlay"></div>
+
+  <div class="container">
+    <h1 class="names">គន្នា ❤️ ចន្រ្ទា</h1>
+    <p class="subtitle">សូមអញ្ជើញចូលរួមក្នុងពិធីមង្គលការ</p>
+
+    <div class="details">
+      <p class="date">ថ្ងៃទី០១ ខែមករា​ ឆ្នាំ២០២៦</p>
+      <p class="venue"> មេសាង, ព្រៃវែង</p>
+    </div>
+
+    <button id="rsvpBtn">💍 ចូលរួមអបអរសាទរ</button>
+
+    <audio id="bgm" src="wedding-music.mp3" preload="auto">C:\Users\V COMPUTER\Desktop\My Designs</audio>
+
+    <div class="countdown">
+      <p id="timer"></p>
+    </div>
+  </div>
+
+  <!-- ✨ ការបញ្ជាក់អញ្ជើញ -->
+  <section class="rsvp">
+    <h2>📋 សូមបញ្ជាក់ការចូលរួម</h2>
+    <form id="rsvpForm">
+      <input type="text" id="guestName" placeholder="ឈ្មោះរបស់អ្នក" required>
+      <select id="attendance">
+        <option value="yes">ចូលរួម</option>
+        <option value="no">មិនអាចចូលរួមបានទេ</option>
+      </select>
+      <button type="submit">បញ្ជូន</button>
+    </form>
+    <p id="responseMsg"></p>
+  </section>
+
+  <!-- 💞 រូបភាពគូស្នេហា -->
+  <section class="gallery">
+    <h2>📸 រូបភាពអនុស្សាវរីយ៍</h2>
+    <div class="photos">
+      <img src="images/photo1.jpg" alt="jpg1">
+      <img src="images/photo2.jpg" alt="jpg2">
+      <img src="images/photo3.jpg" alt="jpg3">
+    </div>
+    <video controls width="90%">
+      <source src="images/wedding-video.mp4" type="video/mp4">
+      Browser របស់អ្នកមិនគាំទ្រវីដេអូទេ។
+    </video>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
