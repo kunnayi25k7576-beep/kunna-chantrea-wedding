@@ -1,60 +1,438 @@
 <!DOCTYPE html>
 <html lang="km">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>សិរីមង្គលអាពាហ៍ពិពាហ៍ គន្នា ❤️ ចន្រ្ទា</title>
-  <link rel="stylesheet" href="style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Battambang&family=Great+Vibes&display=swap" rel="stylesheet">
-</head><body>
-  <div class="overlay"></div>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>សិរីមង្គលការ - យី គន្នា & ធី ចន្រ្ទា</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hanuman:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS STYLES & KEYFRAME ANIMATIONS --- */
+        
+        /* Keyframe Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes zoomInBg {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
 
-  <div class="container">
-    <h1 class="names">គន្នា ❤️ ចន្រ្ទា</h1>
-    <p class="subtitle">សូមអញ្ជើញចូលរួមក្នុងពិធីមង្គលការ</p>
+        @keyframes pulseGold {
+            0% { box-shadow: 0 0 5px var(--gold); }
+            50% { box-shadow: 0 0 15px var(--gold); }
+            100% { box-shadow: 0 0 5px var(--gold); }
+        }
 
-    <div class="details">
-      <p class="date">ថ្ងៃទី០១ ខែមករា​ ឆ្នាំ២០២៦</p>
-      <p class="venue"> មេសាង, ព្រៃវែង</p>
-    </div>
+        /* មូលដ្ឋានទូទៅ */
+        body {
+            font-family: 'Hanuman', serif;
+            background-color: #F8F4E3; 
+            color: #4A4A4A;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        
+        .screen {
+            width: 100%;
+            min-height: 100vh;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+            position: relative;
+            transition: opacity 0.5s ease-in-out;
+        }
+        
+        .screen.active {
+            display: flex;
+            animation: fadeIn 2s forwards;
+        }
+        
+        /* ពណ៌ខ្មែរបែបប្រពៃណី */
+        :root {
+            --gold: #C0A04C;
+            --dark-green: #385E4D;
+            --red: #A32822;
+        }
+        
+        /* --- ទំព័រទី ១: ការអញ្ជើញរហ័ស (Screen 1) --- */
+        #screen-1 {
+            background: url('BRO_0574 copy copy.jpg') no-repeat center center/cover;
+            background-size: cover;
+            text-align: center;
+            overflow: hidden; /* លាក់គែមពេល Zoom */
+        }
+        
+        #screen-1 .invitation-intro {
+            animation: slideUp 1s 0.5s forwards, pulseGold 2s infinite; /* បន្ថែមចលនា */
+            opacity: 0;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            z-index: 2;
+            max-width: 90%;
+            border: 3px solid var(--gold); /* ស៊ុមមាស */
+        }
+        
+        /* ចលនា Zoom-in លើផ្ទៃខាងក្រោយ */
+        #screen-1.active {
+            animation: zoomInBg 15s forwards;
+        }
+        
+        #screen-1::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+        
+        #screen-1 .title {
+            font-size: 1.8rem;
+            color: var(--red);
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        
+        #screen-1 .names {
+            font-size: 1.5rem;
+            color: var(--dark-green);
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        
+        .open-btn {
+            background-color: var(--gold);
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s;
+        }
+        .open-btn:hover {
+            background-color: #A0803C;
+        }
+        
+        /* --- ទំព័រទី ២: កាតអញ្ជើញពេញលេញ (Screen 2) --- */
+        #screen-2 {
+            background-color: #F8F4E3;
+            padding-top: 50px;
+            padding-bottom: 50px;
+        }
 
-    <button id="rsvpBtn">💍 ចូលរួមអបអរសាទរ</button>
+        .invitation-card {
+            animation: slideUp 1s forwards;
+            opacity: 0;
+            background-color: white;
+            border: 5px solid var(--gold);
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        
+        .card-title {
+            font-size: 2rem;
+            color: var(--red);
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--gold);
+            padding-bottom: 10px;
+        }
+        
+        .parent-names {
+            color: var(--dark-green);
+            margin-bottom: 15px;
+        }
+        
+        .couple-photos {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+        
+        .couple-photos img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid var(--gold);
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+        .couple-photos img:hover {
+            transform: scale(1.05);
+        }
+        
+        .date-location {
+            background-color: #FFFACD;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid var(--gold);
+        }
+        
+        /* --- ទំព័រទី ៣: វិចិត្រសាលរូបភាព & ការស្វាគមន៍ (Screen 3) --- */
+        #screen-3 .photo-gallery img {
+            animation: fadeIn 1.5s forwards; /* រូបភាពចូលដោយ Fade-in */
+        }
+        
+        /* CSS ផ្សេងទៀតពីមុន (មិនបានផ្លាស់ប្តូរច្រើន) */
+        .schedule h4 {
+            color: var(--dark-green);
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 5px;
+            margin-top: 15px;
+        }
+        .schedule p { margin: 5px 0; font-size: 0.95rem; }
+        .map-btn, .rsvp-btn {
+            background-color: var(--dark-green);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            margin: 10px 5px 0;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .map-btn:hover, .rsvp-btn:hover { background-color: #2A493D; }
+        .navigation-buttons { margin-top: 20px; }
+        .navigation-buttons button {
+            background-color: var(--dark-green);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .navigation-buttons button:hover { background-color: #2A493D; }
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            max-width: 600px;
+            width: 90%;
+            margin-bottom: 30px;
+        }
+        .photo-gallery img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .guestbook {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+        .guestbook input, .guestbook textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .guestbook button[type="submit"] {
+            background-color: var(--dark-green);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            width: 100%;
+        }
+        .guest-messages {
+            max-height: 200px; overflow-y: auto; text-align: left;
+            padding: 10px; border: 1px solid #eee; margin-top: 10px;
+            background-color: #f9f9f9;
+        }
+        .guest-messages p { margin-top: 5px; font-size: 0.9rem; }
 
-    <audio id="bgm" src="wedding-music.mp3" preload="auto">C:\Users\V COMPUTER\Desktop\My Designs</audio>
+        @media (max-width: 600px) {
+            #screen-1 .title { font-size: 1.5rem; }
+            #screen-1 .names { font-size: 1.2rem; }
+            .card-title { font-size: 1.7rem; }
+            .couple-photos img { width: 100px; height: 100px; }
+            .photo-gallery { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
 
-    <div class="countdown">
-      <p id="timer"></p>
-    </div>
-  </div>
+    <audio id="bgMusic" loop>
+        Your browser does not support the audio element.
+    </audio>
+    
+    <section id="screen-1" class="screen active">
+        <div class="invitation-intro">
+            <h1 class="title">សិរីមង្គលការអាពាហ៍ពិពាហ៍</h1>
+            <p class="names">កូនកំលោះៈ យី គន្នា & កូនក្រមុំៈ ធី ចន្រ្ទា</p>
+            <p class="message">សូមគោរពអញ្ជើញចូលរួមកម្មវិធីអាពាហ៍ពិពាហ៍ កូនប្រុស & កូនស្រី របស់យើងខ្ញុំដោយមេត្រីភាព។</p>
+            <button onclick="changeScreen('screen-2'); playMusic();" class="open-btn">
+                បើកអញ្ជើញ
+            </button>
+            <small style="display: block; margin-top: 10px; color: #777;">សូមមេត្តាបើកមើលកាលបរិច្ឆេទ ពេលវេលា ក្នុងសន្លឹកបន្ទាប់។</small>
+        </div>
+    </section>
 
-  <!-- ✨ ការបញ្ជាក់អញ្ជើញ -->
-  <section class="rsvp">
-    <h2>📋 សូមបញ្ជាក់ការចូលរួម</h2>
-    <form id="rsvpForm">
-      <input type="text" id="guestName" placeholder="ឈ្មោះរបស់អ្នក" required>
-      <select id="attendance">
-        <option value="yes">ចូលរួម</option>
-        <option value="no">មិនអាចចូលរួមបានទេ</option>
-      </select>
-      <button type="submit">បញ្ជូន</button>
-    </form>
-    <p id="responseMsg"></p>
-  </section>
+    <section id="screen-2" class="screen">
+        <div class="invitation-card">
+            <h2 class="card-title">សិរីមង្គលការអាពាហ៍ពិពាហ៍</h2>
+            <p class="parent-names">យើងខ្ញុំសូមគោរពអញ្ជើញ</p>
+            <p>
+                ខាងកូនកំលោះ                                           ខាងកូនក្រមុំ  
+                លោកឪពុក មាស សាវី                                    លោកឪពុក យឿន ធី 
+                អ្នកម្តាយ សំ ស៊ីថា                                        អ្នកម្តាយ សាមុន សំអុល 
+                
+            </p>
+            <p style="margin: 20px 0;">សូមគោរពអញ្ជើញលោក លោកស្រី អ្នកនាងកញ្ញា ញាតិមិត្តជិតឆ្ងាយទាំងអស់ មេត្តាអញ្ជើញចូលរួមពិធីមង្គលការកូនប្រុស និងកូនស្រីរបស់យើងខ្ញុំ ដោយក្ដីរីករាយបំផុត។</p>
 
-  <!-- 💞 រូបភាពគូស្នេហា -->
-  <section class="gallery">
-    <h2>📸 រូបភាពអនុស្សាវរីយ៍</h2>
-    <div class="photos">
-      <img src="images/photo1.jpg" alt="jpg1">
-      <img src="images/photo2.jpg" alt="jpg2">
-      <img src="images/photo3.jpg" alt="jpg3">
-    </div>
-    <video controls width="90%">
-      <source src="images/wedding-video.mp4" type="video/mp4">
-      Browser របស់អ្នកមិនគាំទ្រវីដេអូទេ។
-    </video>
-  </section>
+            <div class="couple-photos">
+                <div>
+                    <img src="image/groom.JPG" alt="កូនកំលោះ យី គន្នា">
+                    <p>កូនកំលោះៈ **យី គន្នា**</p>
+                </div>
+                <div>
+                    <img src="image/bride.JPG" alt="កូនក្រមុំ ធី ចន្រ្ទា">
+                    <p>កូនក្រមុំៈ **ធី ចន្រ្ទា**</p>
+                </div>
+            </div>
 
-  <script src="script.js"></script>
+            <div class="date-location">
+                <p>រៀបចំពិធីនៅថ្ងៃ: **ថ្ងៃព្រហស្បតិ៍ ១៣ កើត ខែបុស្ស ឆ្នាំម្សាញ់ សប្តស័ក ព.ស. ២៥៦៩**</p>
+                <p>ត្រូវនឹងថ្ងៃទី **០១ ខែ មករា ឆ្នាំ ២០២៦**</p>
+                <p style="font-weight: bold; margin-top: 10px;">ទីកន្លែង: **[បញ្ចូលអាសយដ្ឋាន/ទីតាំងរៀបការ នៅទីនេះ]**</p>
+                <button class="map-btn" onclick="window.open('https://maps.google.com/?q=Your+Venue+Address', '_blank')">បើកផែនទី</button>
+            </div>
+
+            <h3 style="color: var(--red); margin-top: 30px;">កម្មវិធីពិធី</h3>
+            <div class="schedule" style="text-align: left; max-width: 400px; margin: 0 auto;">
+                <h4>កម្មវិធីពេលព្រឹក</h4>
+                <p>ម៉ោង ៦:៣០ នាទី ព្រឹក: ពិធីក្រុងពាលី</p>
+                <p>ម៉ោង ៧:០០ នាទី ព្រឹក: ហែរជំនូន</p>
+                <p>ម៉ោង ៨:០០ នាទី ព្រឹក: ពិធីកាត់សក់</p>
+                <p>ម៉ោង ៩:០០ នាទី ព្រឹក: ពិធីបង្វិលពពិល និងបោះផ្កាស្លា</p>
+                <p>ម៉ោង ១០:០០ នាទី ព្រឹក: ពិធីអញ្ជើញទេវតា</p>
+                <p>ម៉ោង ១១:០០ នាទី ព្រឹក: ពិធីបំពាក់ចិញ្ចៀន និងហូបបាយសម្លាក់</p>
+
+                <h4>កម្មវិធីពេលល្ងាច</h4>
+                <p>ម៉ោង ៥:០០ នាទី ល្ងាច: ទទួលភ្ញៀវ</p>
+                <p>សូមគោរពអញ្ជើញ ញ៉ាំអាហារសាមគ្គីជួបជុំ នៅវេលាម៉ោង **៧:០០ នាទី ល្ងាច**</p>
+            </div>
+            <button class="rsvp-btn">កក់កន្លែងក្នុងប្រអប់ (RSVP)</button>
+        </div>
+        <div class="navigation-buttons">
+            <button onclick="changeScreen('screen-3')">វិចិត្រសាល និងជូនពរ</button>
+        </div>
+    </section>
+
+    <section id="screen-3" class="screen">
+        <h2 style="color: var(--red); margin-bottom: 20px;">វិចិត្រសាលអនុស្សាវរីយ៍</h2>
+
+        <div class="photo-gallery">
+            <img src="image/BRO_0574 copy copy.jpg" alt="Pre-Wedding Photo 1">
+            <img src="image/BRO_0741 copy copy.JPG" alt="Pre-Wedding Photo 2">
+            <img src="image/BRO_0762 copy copy.jpg" alt="Pre-Wedding Photo 3">
+            <img src="image/BRO_0827 copy copy.JPG" alt="Pre-Wedding Photo 4">
+            <img src="image/BRO_0868 copy copy.jpg" alt="Pre-Wedding Photo 5">
+            <img src="image/BRO_0966 copy copy.jpg" alt="Pre-Wedding Photo 6">
+            <img src="image/BRO_1503 copy copy.JPG" alt="Pre-Wedding Photo 7">
+            <img src="image/BRO_1565 copy copy.jpg" alt="Pre-Wedding Photo 8">
+             <img src="image/BRO_1585 copy copy.jpg" alt="Pre-Wedding Photo 9">
+        </div>
+
+        <div class="guestbook">
+            <h3 style="color: var(--dark-green); border-bottom: 1px solid #eee; padding-bottom: 10px;">ផ្ញើសារជូនពរ</h3>
+            <form action="#" method="POST">
+                <input type="text" placeholder="ឈ្មោះ..." required>
+                <textarea placeholder="សារជូនពរ..." rows="4" required></textarea>
+                <button type="submit">ផ្ញើ</button>
+            </form>
+
+            <h3 style="color: var(--dark-green); margin-top: 20px;">សារជូនពរ</h3>
+            <div class="guest-messages">
+                <p><strong>BFF Sak Samnang:</strong> Wish you good luck, happiness, and prosperity! (01/01/2026)</p>
+                <p><strong>ពូប៉ា:</strong> សូមឲ្យក្មួយទាំងពីរស្រឡាញ់គ្នាដល់ចាស់ក្បាលង៉ោកៗ។ អបអរសាទរ! </p>
+            </div>
+        </div>
+        <div class="navigation-buttons">
+            <button onclick="changeScreen('screen-2')">ត្រឡប់ទៅការអញ្ជើញ</button>
+        </div>
+    </section>
+
+    <script>
+        // មុខងារប្តូរទំព័រ
+        function changeScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            // បង្ហាញទំព័រថ្មី
+            const newScreen = document.getElementById(screenId);
+            newScreen.classList.add('active');
+
+            // ត្រូវកំណត់ animation ឡើងវិញរាល់ពេលប្តូរទំព័រ ដើម្បីឱ្យវាដំណើរការម្តងទៀត
+            // កូដសម្រាប់ restart animation លើទំព័រទី 2
+            if (screenId === 'screen-2') {
+                const card = newScreen.querySelector('.invitation-card');
+                card.style.animation = 'none';
+                void card.offsetWidth; // ដំណើរការ reflow
+                card.style.animation = null; 
+                card.style.animation = 'slideUp 1s forwards';
+            }
+            
+            // ត្រូវកំណត់ animation ឡើងវិញរាល់ពេលប្តូរទំព័រ ដើម្បីឱ្យវាដំណើរការម្តងទៀត
+            if (screenId === 'screen-1') {
+                // សម្រាប់ Background Zoom-in
+                newScreen.style.animation = 'none';
+                void newScreen.offsetWidth;
+                newScreen.style.animation = 'zoomInBg 15s forwards';
+
+                // សម្រាប់ Intro Card SlideUp
+                const introCard = newScreen.querySelector('.invitation-intro');
+                introCard.style.animation = 'none';
+                void introCard.offsetWidth;
+                introCard.style.animation = 'slideUp 1s 0.5s forwards, pulseGold 2s infinite';
+            }
+            
+            window.scrollTo(0, 0); // រមូរទៅលើ
+        }
+
+        // មុខងារចាក់តន្ត្រី (ត្រូវតែភ្ជាប់ជាមួយ User Interaction)
+        function playMusic() {
+            const music = document.getElementById('bgMusic');
+            if (music) {
+                music.play().catch(error => {
+                    console.log("Audio playback failed:", error);
+                });
+            }
+        }
+    </script>
 </body>
 </html>
